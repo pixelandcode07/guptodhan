@@ -72,6 +72,6 @@ export const fetchPublicVendorCategories = async (): Promise<VendorCategory[]> =
     return response.data.data || [];
   } catch (error: any) {
     console.error('Axios Error: Failed to fetch stores', error.message || error);
-    throw new Error(error.response?.data?.message || 'Failed to fetch stores');
+    return [];
   }
 };

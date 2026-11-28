@@ -2,7 +2,7 @@ export async function getFooterWidgets() {
   const res = await fetch('/api/v1/public/footer-widgets', {
     cache: 'no-store', // fresh data every request
   });
-  if (!res.ok) throw new Error('Failed to fetch widgets');
+  if (!res.ok) return { widgetTitle: '', rows: [] };
 
   const json = await res.json();
   if (json.success && json.data.length > 0) {
