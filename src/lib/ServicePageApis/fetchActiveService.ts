@@ -29,6 +29,7 @@ export const fetchActiveService = async (): Promise<ServiceData[]> => {
             error.response?.data?.message ||
             "Failed to fetch active services";
 
-        throw new Error(errorMessage);
+        console.error(errorMessage);
+        return [];
     }
 };

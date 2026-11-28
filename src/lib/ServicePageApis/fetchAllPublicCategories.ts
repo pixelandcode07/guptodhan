@@ -25,6 +25,7 @@ export const fetchAllPublicServiceCategories = async (): Promise<IServiceCategor
             error.response?.data?.message ||
             "Failed to fetch service categories. Please try again later.";
 
-        throw new Error(errorMessage);
+        console.error(errorMessage);
+        return [];
     }
 };
