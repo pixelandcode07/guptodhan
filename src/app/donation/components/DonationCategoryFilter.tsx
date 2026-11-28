@@ -61,13 +61,17 @@ export default function DonationCategoryFilter({ categories, selectedCategory, o
                             <div className={`w-10 h-10 rounded-xl flex items-center justify-center overflow-hidden
                                 ${isSelected ? "bg-white/20" : "bg-white"}`}
                             >
-                                <Image
-                                    src={cat.icon}
-                                    alt={cat.name}
-                                    width={28}
-                                    height={28}
-                                    className={`object-contain transition-all duration-200 ${isSelected ? "brightness-0 invert" : ""}`}
-                                />
+                                {cat.icon && /^https?:\/\//.test(cat.icon) ? (
+                                    <Image
+                                        src={cat.icon}
+                                        alt={cat.name}
+                                        width={28}
+                                        height={28}
+                                        className={`object-contain transition-all duration-200 ${isSelected ? "brightness-0 invert" : ""}`}
+                                    />
+                                ) : (
+                                    <span className="text-xl">{cat.icon || '🎁'}</span>
+                                )}
                             </div>
                             <span className="text-xs font-bold whitespace-nowrap line-clamp-1 max-w-[90px] text-center">
                                 {cat.name}

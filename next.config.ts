@@ -11,6 +11,7 @@ interface WebpackConfig {
 }
 
 const nextConfig: NextConfig = {
+  transpilePackages: ['next-auth', 'swiper'],
   reactStrictMode: false,
   productionBrowserSourceMaps: false,
   compress: true,
@@ -44,6 +45,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'static.vecteezy.com', pathname: '/**' },
       { protocol: 'https', hostname: 'github.com', pathname: '/**' },
       { protocol: 'https', hostname: 'example.com', pathname: '/**' },
+      { protocol: 'https', hostname: 'picsum.photos', pathname: '/**' },
+      { protocol: 'https', hostname: 'placehold.co', pathname: '/**' },
     ],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
@@ -56,35 +59,6 @@ const nextConfig: NextConfig = {
   // WEBPACK OPTIMIZATION
   // ========================
   webpack: (config: WebpackConfig, { isServer }: { isServer: boolean }) => {
-    if (!isServer) {
-      config.optimization = {
-        ...config.optimization,
-        splitChunks: {
-          chunks: 'all',
-          cacheGroups: {
-            vendor: {
-              test: /[\\/]node_modules[\\/]/,
-              name: 'vendors',
-              priority: 10,
-              reuseExistingChunk: true,
-              enforce: true,
-            },
-            react: {
-              test: /[\\/]node_modules[\\/](react|react-dom|next)[\\/]/,
-              name: 'react-vendors',
-              priority: 20,
-              reuseExistingChunk: true,
-              enforce: true,
-            },
-            common: {
-              minChunks: 2,
-              priority: 5,
-              reuseExistingChunk: true,
-            },
-          },
-        },
-      };
-    }
     return config;
   },
 
@@ -145,7 +119,7 @@ const nextConfig: NextConfig = {
   // ========================
   experimental: {
     optimizePackageImports: ['lucide-react', '@tanstack/react-table', 'recharts'],
-    esmExternals: true,
+    esmExternals: false,
 
     serverActions: {
       allowedOrigins: [

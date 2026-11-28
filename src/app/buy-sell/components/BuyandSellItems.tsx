@@ -57,14 +57,18 @@ export default function BuyandSellItems({ allCategory }: BuyandSellItemsProps) {
             href={`/buy-sell/category-items/${cat.slug}`} 
             className="group flex items-center gap-3 p-3 bg-white rounded-lg shadow-sm border hover:shadow-md transition-all cursor-pointer"
           >
-            <div className="flex shrink-0">
-              <Image
-                src={cat.icon || '/placeholder.png'}
-                alt={cat.name}
-                width={40}
-                height={40}
-                className="object-contain group-hover:scale-110 transition-transform"
-              />
+            <div className="flex shrink-0 w-10 h-10 items-center justify-center">
+              {cat.icon && /^https?:\/\//.test(cat.icon) ? (
+                <Image
+                  src={cat.icon}
+                  alt={cat.name}
+                  width={40}
+                  height={40}
+                  className="object-contain group-hover:scale-110 transition-transform"
+                />
+              ) : (
+                <span className="text-2xl">{cat.icon || '📦'}</span>
+              )}
             </div>
 
             <div className="flex flex-col min-w-0">

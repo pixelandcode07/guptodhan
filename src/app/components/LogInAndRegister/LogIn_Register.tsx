@@ -226,6 +226,16 @@ export default function LogInRegister() {
     }
   }
 
+  const handleQuickLogin = async (role: 'admin' | 'vendor') => {
+    const credentials = {
+      admin: { identifier: 'admin@guptodhan.com', pin: 'Admin@1234', redirect: '/general/home' },
+      vendor: { identifier: 'seed.vendor@guptodhan.com', pin: 'Vendor@1234', redirect: '/dashboard' },
+    }[role]
+
+    localStorage.setItem('redirectAfterLogin', credentials.redirect)
+    await onSubmitLogin({ identifier: credentials.identifier, pin: credentials.pin, rememberMe: false })
+  }
+
   return (
     <DialogContent className="sm:max-w-md">
       <DialogTitle className="sr-only">Authentication</DialogTitle>
@@ -259,6 +269,7 @@ export default function LogInRegister() {
               handleSubmitLogin={loginForm.handleSubmit}
               loginErrors={loginForm.formState.errors}
               onSubmitLogin={onSubmitLogin}
+              onQuickLogin={handleQuickLogin}
               showPin={showPin}
               setShowPin={setShowPin}
               setStep={setStep}

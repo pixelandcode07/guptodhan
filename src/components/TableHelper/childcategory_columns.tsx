@@ -39,7 +39,9 @@ export const getChildCategoryColumns = ({ onEdit, onDelete }: { onEdit: (row: Ch
       return (
         <div className="w-16 h-12 bg-gray-50 rounded border-2 border-dashed border-gray-300 flex items-center justify-center text-xs text-gray-500">
           {icon ? (
-            <img src={icon} alt="Icon" className="w-full h-full object-cover rounded" />
+            /^https?:\/\//.test(icon)
+              ? <img src={icon} alt="Icon" className="w-full h-full object-cover rounded" />
+              : <span className="text-2xl">{icon}</span>
           ) : (
             "No Icon"
           )}

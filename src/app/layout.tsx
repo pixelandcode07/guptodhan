@@ -5,7 +5,6 @@ import { Toaster } from '@/components/ui/sonner';
 import Script from 'next/script';
 import PathnameDetector from '@/Providers/PathnameDetector';
 import { AuthProvider } from '@/contexts/AuthContext';
-import "@smastrom/react-rating/style.css";
 
 const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://www.guptodhan.com';
 const appName = 'Guptodhan';

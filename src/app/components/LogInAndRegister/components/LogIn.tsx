@@ -13,6 +13,7 @@ export default function LogIn({
   handleSubmitLogin,
   loginErrors,
   onSubmitLogin,
+  onQuickLogin,
   showPin,
   setShowPin,
   loading,
@@ -23,6 +24,7 @@ export default function LogIn({
   handleSubmitLogin: UseFormHandleSubmit<LoginFormData>
   loginErrors: FieldErrors<LoginFormData>
   onSubmitLogin: SubmitHandler<LoginFormData>
+  onQuickLogin: (role: 'admin' | 'vendor') => void
   showPin: boolean
   setShowPin: Dispatch<SetStateAction<boolean>>
   loading?: boolean
@@ -167,6 +169,33 @@ export default function LogIn({
           >
             Create Account
           </Button>
+
+          <div className="relative flex items-center gap-2 py-1">
+            <div className="flex-1 border-t border-dashed border-gray-200" />
+            <span className="text-xs text-gray-400 whitespace-nowrap">Demo Access</span>
+            <div className="flex-1 border-t border-dashed border-gray-200" />
+          </div>
+
+          <div className="grid grid-cols-2 gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loading}
+              onClick={() => onQuickLogin('admin')}
+              className="border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 text-sm font-medium"
+            >
+              Admin Login
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={loading}
+              onClick={() => onQuickLogin('vendor')}
+              className="border-orange-300 text-orange-700 hover:bg-orange-50 hover:border-orange-400 text-sm font-medium"
+            >
+              Vendor Login
+            </Button>
+          </div>
 
           <div className="text-center text-sm text-gray-600">OR LOGIN WITH</div>
           <div className="flex justify-center space-x-2">

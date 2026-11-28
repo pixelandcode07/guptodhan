@@ -201,13 +201,17 @@ export default function DonationHome({ initialCampaigns, initialCategories }: Do
                                             }`}
                                     >
                                         <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden bg-white">
-                                            <img
-                                                src={cat.icon}
-                                                alt={cat.name}
-                                                width={36}
-                                                height={36}
-                                                className="object-contain"
-                                            />
+                                            {cat.icon && /^https?:\/\//.test(cat.icon) ? (
+                                                <img
+                                                    src={cat.icon}
+                                                    alt={cat.name}
+                                                    width={36}
+                                                    height={36}
+                                                    className="object-contain"
+                                                />
+                                            ) : (
+                                                <span className="text-3xl">{cat.icon || '🎁'}</span>
+                                            )}
                                         </div>
                                         <span className="text-sm font-bold whitespace-nowrap line-clamp-1 max-w-[120px] text-center">
                                             {cat.name}

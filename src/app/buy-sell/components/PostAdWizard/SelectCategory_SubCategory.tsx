@@ -105,7 +105,9 @@ export default function SelectCategory_SubCategory({ onSelectCategory, onSelectS
                     >
                       <div className="flex items-center gap-2">
                         {cat.icon && (
-                          <Image src={cat.icon} alt={cat.name} width={20} height={20} className="rounded" />
+                          /^https?:\/\//.test(cat.icon)
+                            ? <Image src={cat.icon} alt={cat.name} width={20} height={20} className="rounded" />
+                            : <span className="text-base">{cat.icon}</span>
                         )}
                         <span>{cat.name}</span>
                       </div>
@@ -176,7 +178,11 @@ export default function SelectCategory_SubCategory({ onSelectCategory, onSelectS
                       `}
                       onClick={() => handleCategorySelect(cat)}
                     >
-                      {cat.icon && <Image src={cat.icon} alt={cat.name} width={24} height={24} className="rounded" />}
+                      {cat.icon && (
+                        /^https?:\/\//.test(cat.icon)
+                          ? <Image src={cat.icon} alt={cat.name} width={24} height={24} className="rounded" />
+                          : <span className="text-lg">{cat.icon}</span>
+                      )}
                       <span>{cat.name}</span>
                       <ChevronRight className="ml-auto w-4 h-4" />
                     </li>
