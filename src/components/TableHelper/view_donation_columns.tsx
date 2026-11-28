@@ -34,12 +34,9 @@ export const view_donation_columns = (handleDelete: (_id: string) => void): Colu
     accessorKey: "icon",
     header: "Icon",
     cell: ({ row }) => {
-      return (
-        {row.original.icon && /^https?:\/\//.test(row.original.icon)
-          ? <Image src={row.original.icon} alt="Category Icon" width={50} height={50} className="rounded" />
-          : <span className="text-3xl">{row.original.icon || '📦'}</span>
-        }
-      )
+      return row.original.icon && /^https?:\/\//.test(row.original.icon)
+        ? <Image src={row.original.icon} alt="Category Icon" width={50} height={50} className="rounded" />
+        : <span className="text-3xl">{row.original.icon || '📦'}</span>
     },
   },
   // {

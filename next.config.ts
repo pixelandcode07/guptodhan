@@ -1,15 +1,5 @@
 import type { NextConfig } from 'next';
 
-interface WebpackConfig {
-  optimization?: {
-    splitChunks?: {
-      chunks?: string;
-      cacheGroups?: Record<string, any>;
-    };
-  };
-  [key: string]: any;
-}
-
 const nextConfig: NextConfig = {
   transpilePackages: ['next-auth', 'swiper'],
   reactStrictMode: false,
@@ -56,11 +46,9 @@ const nextConfig: NextConfig = {
   },
 
   // ========================
-  // WEBPACK OPTIMIZATION
+  // TURBOPACK (Next.js 16 default)
   // ========================
-  webpack: (config: WebpackConfig, { isServer }: { isServer: boolean }) => {
-    return config;
-  },
+  turbopack: {},
 
   // ========================
   // SECURITY & CACHE HEADERS

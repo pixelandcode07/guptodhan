@@ -2,22 +2,21 @@
 import axios from "axios";
 import { ISSLCommerzPayload } from "./sslcommerz.interface";
 
-const store_id = process.env.SSLCZ_STORE_ID!;
-const store_passwd = process.env.SSLCZ_STORE_PASS!;
+const store_id = process.env.SSLCZ_STORE_ID || '';
+const store_passwd = process.env.SSLCZ_STORE_PASS || '';
 const is_live = process.env.SSLCZ_IS_LIVE === "true";
 
 // SSLCommerz API endpoints
 const SSLCZ_SANDBOX_URL = "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
 const SSLCZ_LIVE_URL = "https://securepay.sslcommerz.com/gwprocess/v4/api.php";
-const SSLCZ_VALIDATION_URL = is_live 
+const SSLCZ_VALIDATION_URL = is_live
   ? "https://securepay.sslcommerz.com/validator/api/validationserverAPI.php"
   : "https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php";
 
-if (!store_id || !store_passwd) {
-  throw new Error("SSLCommerz credentials not found in environment variables");
-}
-
 export const initPaymentSession = async (payload: ISSLCommerzPayload) => {
+  if (!store_id || !store_passwd) {
+    throw new Error("SSLCommerz credentials not found in environment variables");
+  }
   const baseUrl =
     process.env.SSLCZ_CALLBACK_BASE_URL ||
     process.env.FRONTEND_URL ||
